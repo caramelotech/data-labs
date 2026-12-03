@@ -6,6 +6,7 @@ Em um banco relacional bem modelado, a informação fica espalhada de propósito
 
 Para os resultados ficarem fáceis de conferir, vamos usar poucas linhas:
 
+<!-- markdownlint-disable-next-line MD036 -->
 **clientes**
 
 | id  | nome       | cidade    |
@@ -15,6 +16,7 @@ Para os resultados ficarem fáceis de conferir, vamos usar poucas linhas:
 | 3   | Carla Dias | Fortaleza |
 | 4   | Davi Rocha | Natal     |
 
+<!-- markdownlint-disable-next-line MD036 -->
 **pedidos**
 
 | id  | cliente_id | valor_total |

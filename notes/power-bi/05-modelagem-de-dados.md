@@ -203,19 +203,19 @@ Em ordem de preferência:
 1. **Da fonte**: se o data warehouse já tem uma dimensão de data, use ela. É a mesma definição de tempo para a empresa toda.
 2. **Com DAX**, como tabela calculada (**Modelagem > Nova tabela**):
 
-```dax
-dCalendario =
-ADDCOLUMNS (
-    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ),
-    "Ano", YEAR ( [Date] ),
-    "Mes", MONTH ( [Date] ),
-    "Nome do Mês", FORMAT ( [Date], "mmmm" ),
-    "Trimestre", "T" & QUARTER ( [Date] ),
-    "Ano-Mês", FORMAT ( [Date], "yyyy-mm" )
-)
-```
+   ```dax
+   dCalendario =
+   ADDCOLUMNS (
+       CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+       "Ano", YEAR ( [Date] ),
+       "Mes", MONTH ( [Date] ),
+       "Nome do Mês", FORMAT ( [Date], "mmmm" ),
+       "Trimestre", "T" & QUARTER ( [Date] ),
+       "Ano-Mês", FORMAT ( [Date], "yyyy-mm" )
+   )
+   ```
 
-`CALENDAR` recebe início e fim; `CALENDARAUTO()` descobre sozinho o intervalo olhando as datas do modelo e sempre devolve anos completos. A coluna gerada por `CALENDAR` se chama `Date` (em inglês, mesmo com o Desktop em português); renomeie para `Data` se quiser manter o padrão.
+   `CALENDAR` recebe início e fim; `CALENDARAUTO()` descobre sozinho o intervalo olhando as datas do modelo e sempre devolve anos completos. A coluna gerada por `CALENDAR` se chama `Date` (em inglês, mesmo com o Desktop em português); renomeie para `Data` se quiser manter o padrão.
 
 3. **Com Power Query**, gerando uma lista de datas com `List.Dates` e expandindo colunas. Bom quando você quer a tabela pronta já na etapa de carga.
 

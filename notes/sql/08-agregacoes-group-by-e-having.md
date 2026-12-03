@@ -234,6 +234,7 @@ GROUP BY LOWER(TRIM(email))
 HAVING COUNT(*) > 1;
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 O `LOWER(TRIM(...))` pega duplicatas "disfarçadas", como `Ana@Email.com ` e `ana@email.com`.
 
 ## Ordem lógica de execução

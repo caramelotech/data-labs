@@ -18,14 +18,14 @@ A maioria das stacks aqui é de serviços pagos (AWS, Databricks, Snowflake, Big
 
 Se quiser zerar o custo, dá para reproduzir boa parte dos projetos localmente com Docker:
 
-| Serviço na cloud                  | Alternativa local/gratuita          |
-| --------------------------------- | ----------------------------------- |
-| Amazon S3                         | MinIO (API compatível com S3)       |
-| Athena, BigQuery, Snowflake       | DuckDB ou PostgreSQL                |
-| Databricks, EMR                   | Apache Spark rodando em um container |
-| dbt Cloud                         | dbt Core (open source)              |
-| Fivetran                          | Airbyte (open source)               |
-| Looker                            | Metabase ou Apache Superset         |
+| Serviço na cloud            | Alternativa local/gratuita           |
+| --------------------------- | ------------------------------------ |
+| Amazon S3                   | MinIO (API compatível com S3)        |
+| Athena, BigQuery, Snowflake | DuckDB ou PostgreSQL                 |
+| Databricks, EMR             | Apache Spark rodando em um container |
+| dbt Cloud                   | dbt Core (open source)               |
+| Fivetran                    | Airbyte (open source)                |
+| Looker                      | Metabase ou Apache Superset          |
 
 ## 1. Data Lake com S3, Glue e Athena
 
@@ -194,11 +194,11 @@ Conceitos praticados: tópicos, produtores e consumidores, micro-batches, janela
 
 A **arquitetura medallion** é um padrão de design para organizar dados num lakehouse em três camadas, cada uma com qualidade maior que a anterior. O nome vem das medalhas olímpicas. Foi popularizado pela Databricks, mas funciona em qualquer lakehouse ou warehouse.
 
-| Camada | O que guarda                                          | Exemplo                               |
-| ------ | ----------------------------------------------------- | ------------------------------------- |
-| Bronze | Dados brutos, do jeito que chegaram, sem validação    | JSON de pedidos copiado da API        |
-| Silver | Dados limpos, validados, deduplicados e tipados       | Tabela de pedidos sem nulos e duplicatas |
-| Gold   | Dados agregados e prontos para um consumidor específico | Faturamento diário por categoria    |
+| Camada | O que guarda                                            | Exemplo                                  |
+| ------ | ------------------------------------------------------- | ---------------------------------------- |
+| Bronze | Dados brutos, do jeito que chegaram, sem validação      | JSON de pedidos copiado da API           |
+| Silver | Dados limpos, validados, deduplicados e tipados         | Tabela de pedidos sem nulos e duplicatas |
+| Gold   | Dados agregados e prontos para um consumidor específico | Faturamento diário por categoria         |
 
 ```mermaid
 flowchart LR
