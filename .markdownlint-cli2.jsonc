@@ -1,0 +1,18 @@
+{
+  // Regras completas: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+  "config": {
+    "default": true,
+    // Conteúdo didático em prosa não quebra linha em 80 colunas.
+    "MD013": false,
+    // "O projeto", "Objetivo" etc. se repetem entre seções diferentes
+    // (cada projeto/exercício tem sua própria subseção). Só é erro se
+    // o título duplicado estiver sob o mesmo pai.
+    "MD024": { "siblings_only": true },
+    // <details>/<summary> para respostas recolhíveis em exercícios.
+    "MD033": { "allowed_elements": ["details", "summary"] },
+    // Notas de SQL/Power BI usam e-mails fictícios como dado de exemplo
+    // (tabelas, RLS, dedupe) com muita frequência; não são links reais.
+    "MD034": false
+  },
+  "globs": ["notes/**/*.md", "README.md", "AGENTS.md"]
+}
